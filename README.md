@@ -24,6 +24,19 @@ $ awake-for 1h30m
 Staying awake until 15:30. Press Ctrl-C to stop.
 ```
 
+### [`bigfiles`](./lib/matheus/bigfiles.rb)
+
+Lists text files by line count, largest first. In a git repo, only tracked
+files count. `-x` skips each path that contains one of the given texts.
+
+```sh
+$ bigfiles app 3 -x spec/,schema
+PATH                              LINES
+models/user.rb                      812
+models/order.rb                     640
+controllers/carts_controller.rb     410
+```
+
 ### [`convert-currency`](./lib/matheus/convert_currency.rb)
 
 ```sh
