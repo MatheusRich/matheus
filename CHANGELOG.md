@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+- Show the day in the `awake-for` message when it does not end today.
+
 ## [0.9.0]
 
 - Add `awake-for` command to keep the Mac awake for a given duration.

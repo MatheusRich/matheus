@@ -31,6 +31,17 @@ RSpec.describe Matheus::AwakeFor do
         .to output("Staying awake until 15:30. Press Ctrl-C to stop.\n").to_stdout
     end
 
+    context "when it does not end today" do
+      it "prints the day it stops" do
+        command = described_class.new
+        allow(command).to receive(:exec)
+        allow(Time).to receive(:now).and_return(Time.new(2026, 10, 5, 22, 0))
+
+        expect { command.call(["4h"]) }
+          .to output("Staying awake until 02:00 on Tue, Oct 6. Press Ctrl-C to stop.\n").to_stdout
+      end
+    end
+
     it "shows the given input in the error" do
       command = described_class.new
       allow(command).to receive(:exec)

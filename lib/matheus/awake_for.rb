@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "date"
+
 module Matheus
   # Usage:
   #    $ awake-for 4h
@@ -31,8 +33,14 @@ module Matheus
       input = args.join(" ")
       duration = Duration.parse(input) or return Failure("invalid duration: #{input.inspect}. Try something like 4h, 30min or 1h30m.")
 
-      puts "Staying awake until #{duration.from_now.strftime("%H:%M")}. Press Ctrl-C to stop."
+      puts "Staying awake until #{format_end(duration.from_now)}. Press Ctrl-C to stop."
       exec("caffeinate", "-dims", "-t", duration.seconds.to_s)
+    end
+
+    private
+
+    def format_end(time)
+      time.strftime((time.to_date == Time.now.to_date) ? "%H:%M" : "%H:%M on %a, %b %-d")
     end
   end
 end
